@@ -109,7 +109,7 @@ A Consent profile for recording a patient's decision to permit or deny use of AI
 Instance: AllowMLtraining
 InstanceOf: AiConsent
 Title: "Consent for Machine Learning Training"
-Description: "Consent for using data for machine learning training purposes. The default decision is deny, with a provision permitting ML training."
+Description: "Consent for using data for machine learning training purposes. The default decision is deny, with a provision **permitting ML training**."
 Usage: #example
 * meta.security = $purposeOfUse#HTEST
 * status = #active
@@ -128,7 +128,7 @@ Usage: #example
 Instance: DenyMLtraining
 InstanceOf: AiConsent
 Title: "Consent to disallow Machine Learning Training"
-Description: "Consent to disallow using data for machine learning training purposes. The default decision is permit, with a provision denying ML training."
+Description: "Consent to disallow using data for machine learning training purposes. The default decision is permit, with a provision **denying ML training**."
 Usage: #example
 * meta.security = $purposeOfUse#HTEST
 * status = #active
@@ -146,7 +146,7 @@ Usage: #example
 Instance: AllowMLtrainingOnDeIdentifiedData
 InstanceOf: AiConsent
 Title: "Consent for Machine Learning Training on De-Identified Data"
-Description: "Consent for using de-identified data for machine learning training purposes."
+Description: "Consent provision **permitting using de-identified data for machine learning training purposes**."
 Usage: #example
 * meta.security = $purposeOfUse#HTEST
 * status = #active
@@ -157,7 +157,7 @@ Usage: #example
 * controller.reference = "http://example.org/organizations/ex-organization"
 * sourceReference.reference = "http://example.org/documentreferences/ex-documentreference"
 * policyBasis.uri = "http://example.org/consent-policies#ml-training-consent-policy"
-* decision = #deny
+* decision = #permit
 * provision.purpose[+] = $purposeOfUse#MLTRAINING
 * provision.modifierExtension[limit].extension[control].valueCodeableConcept = $obligation#DEID 
 
@@ -165,7 +165,7 @@ Usage: #example
 Instance: ex-consent-with-limits
 InstanceOf: AiConsent
 Title: "non AI example of Consent with Limits"
-Description: "Consent using all the parts of the limits extension for example sake."
+Description: "Consent using all the parts of the limits extension for example sake. With provisions **permitting ML training if the data are de-identified, only HIV, only with an id given value, and only if the Observation.subject path is populated**."
 Usage: #example
 * meta.security = $purposeOfUse#HTEST
 * status = #active
@@ -176,7 +176,7 @@ Usage: #example
 * controller.reference = "http://example.org/organizations/ex-organization"
 * sourceReference.reference = "http://example.org/documentreferences/ex-documentreference"
 * policyBasis.uri = "http://example.org/consent-policies#ml-training-consent-policy"
-* decision = #deny
+* decision = #permit
 * provision.purpose[+] = $purposeOfUse#MLTRAINING
 * provision.modifierExtension[limit].extension[control].valueCodeableConcept = $obligation#DEID 
 * provision.modifierExtension[limit].extension[tag].valueCodeableConcept = http://terminology.hl7.org/CodeSystem/v3-ActCode#HIV
@@ -187,24 +187,7 @@ Usage: #example
 Instance: AllowCDS
 InstanceOf: AiConsent
 Title: "Consent for Clinical Decision Support"
-Description: "Consent for using data for clinical decision support purposes."
-Usage: #example
-* meta.security = $purposeOfUse#HTEST
-* status = #active
-* category[+] = http://loinc.org#64292-6 "Release of information consent"
-* category[+] = http://terminology.hl7.org/CodeSystem/v3-ActCode#IDSCL
-* subject = Reference(Patient/ex-patient)
-* date = "2022-06-13"
-* controller.reference = "http://example.org/organizations/ex-organization"
-* sourceReference.reference = "http://example.org/documentreferences/ex-documentreference"
-* policyBasis.uri = "http://example.org/consent-policies#cds-consent-policy"
-* decision = #deny
-* provision.purpose[+] = $purposeOfUse#TREATDS
-
-Instance: DenyCDS
-InstanceOf: AiConsent
-Title: "Consent to disallow Clinical Decision Support"
-Description: "Consent to disallow using data for clinical decision support purposes."
+Description: "Consent provision **permitting data for clinical decision support purposes**."
 Usage: #example
 * meta.security = $purposeOfUse#HTEST
 * status = #active
@@ -216,31 +199,30 @@ Usage: #example
 * sourceReference.reference = "http://example.org/documentreferences/ex-documentreference"
 * policyBasis.uri = "http://example.org/consent-policies#cds-consent-policy"
 * decision = #permit
+* provision.purpose[+] = $purposeOfUse#TREATDS
+
+Instance: DenyCDS
+InstanceOf: AiConsent
+Title: "Consent to disallow Clinical Decision Support"
+Description: "Consent to **disallow using data for clinical decision support purposes**."
+Usage: #example
+* meta.security = $purposeOfUse#HTEST
+* status = #active
+* category[+] = http://loinc.org#64292-6 "Release of information consent"
+* category[+] = http://terminology.hl7.org/CodeSystem/v3-ActCode#IDSCL
+* subject = Reference(Patient/ex-patient)
+* date = "2022-06-13"
+* controller.reference = "http://example.org/organizations/ex-organization"
+* sourceReference.reference = "http://example.org/documentreferences/ex-documentreference"
+* policyBasis.uri = "http://example.org/consent-policies#cds-consent-policy"
+* decision = #deny
 * provision.purpose[+] = $purposeOfUse#TREATDS
 
 
 Instance: AllowPaymentDS
 InstanceOf: AiConsent
 Title: "Consent for Payment Decision Support"
-Description: "Consent for using data for payment decision support purposes."
-Usage: #example
-* meta.security = $purposeOfUse#HTEST
-* status = #active
-* category[+] = http://loinc.org#64292-6 "Release of information consent"
-* category[+] = http://terminology.hl7.org/CodeSystem/v3-ActCode#IDSCL
-* subject = Reference(Patient/ex-patient)
-* date = "2022-06-13"
-* controller.reference = "http://example.org/organizations/ex-organization"
-* sourceReference.reference = "http://example.org/documentreferences/ex-documentreference"
-* policyBasis.uri = "http://example.org/consent-policies#payment-ds-consent-policy"
-* decision = #deny
-* provision.purpose[+] = $purposeOfUse#PMTDS
-
-
-Instance: DenyPaymentDS
-InstanceOf: AiConsent
-Title: "Consent to disallow Payment Decision Support"
-Description: "Consent to disallow using data for payment decision support purposes."
+Description: "Consent provisions **permitting using data for payment decision support purposes**."
 Usage: #example
 * meta.security = $purposeOfUse#HTEST
 * status = #active
@@ -252,6 +234,24 @@ Usage: #example
 * sourceReference.reference = "http://example.org/documentreferences/ex-documentreference"
 * policyBasis.uri = "http://example.org/consent-policies#payment-ds-consent-policy"
 * decision = #permit
+* provision.purpose[+] = $purposeOfUse#PMTDS
+
+
+Instance: DenyPaymentDS
+InstanceOf: AiConsent
+Title: "Consent to disallow Payment Decision Support"
+Description: "Consent to **disallow using data for payment decision support purposes**."
+Usage: #example
+* meta.security = $purposeOfUse#HTEST
+* status = #active
+* category[+] = http://loinc.org#64292-6 "Release of information consent"
+* category[+] = http://terminology.hl7.org/CodeSystem/v3-ActCode#IDSCL
+* subject = Reference(Patient/ex-patient)
+* date = "2022-06-13"
+* controller.reference = "http://example.org/organizations/ex-organization"
+* sourceReference.reference = "http://example.org/documentreferences/ex-documentreference"
+* policyBasis.uri = "http://example.org/consent-policies#payment-ds-consent-policy"
+* decision = #deny
 * provision.purpose[+] = $purposeOfUse#PMTDS
 
 
@@ -275,27 +275,7 @@ Usage: #example
 Instance: AllowSpecificAIforSpecificPurpose
 InstanceOf: AiConsent
 Title: "Consent to allow specific AI for a specific purpose"
-Description: "Consent to allow the use of a specific AI device for a specific purpose.
-In this case a Device is used to represent the specific AI system or model. In this case the purpose is for CDS use."
-Usage: #example
-* meta.security = $purposeOfUse#HTEST
-* status = #active
-* category[+] = http://loinc.org#64292-6 "Release of information consent"
-* category[+] = http://terminology.hl7.org/CodeSystem/v3-ActCode#IDSCL
-* subject = Reference(Patient/ex-patient)
-* date = "2022-06-13"
-* controller.reference = "http://example.org/organizations/ex-organization"
-* sourceReference.reference = "http://example.org/documentreferences/ex-documentreference"
-* policyBasis.uri = "http://example.org/consent-policies#specific-ai-consent"
-* decision = #deny
-* provision.purpose[+] = $purposeOfUse#TREATDS
-* provision.actor[0].reference = Reference(AIdevice)
-* provision.actor[0].role.text = "CDS"
-
-Instance: DenySpecificAIforSpecificPurpose
-InstanceOf: AiConsent
-Title: "Consent to deny specific AI for a specific purpose"
-Description: "Consent to deny the use of a specific AI device for a specific purpose.
+Description: "Consent provisions **permitting the use of a specific AI device for a specific purpose**.
 In this case a Device is used to represent the specific AI system or model. In this case the purpose is for CDS use."
 Usage: #example
 * meta.security = $purposeOfUse#HTEST
@@ -308,6 +288,26 @@ Usage: #example
 * sourceReference.reference = "http://example.org/documentreferences/ex-documentreference"
 * policyBasis.uri = "http://example.org/consent-policies#specific-ai-consent"
 * decision = #permit
+* provision.purpose[+] = $purposeOfUse#TREATDS
+* provision.actor[0].reference = Reference(AIdevice)
+* provision.actor[0].role.text = "CDS"
+
+Instance: DenySpecificAIforSpecificPurpose
+InstanceOf: AiConsent
+Title: "Consent to deny specific AI for a specific purpose"
+Description: "Consent provision **deny the use of a specific AI device for a specific purpose**.
+In this case a Device is used to represent the specific AI system or model. In this case the purpose is for CDS use."
+Usage: #example
+* meta.security = $purposeOfUse#HTEST
+* status = #active
+* category[+] = http://loinc.org#64292-6 "Release of information consent"
+* category[+] = http://terminology.hl7.org/CodeSystem/v3-ActCode#IDSCL
+* subject = Reference(Patient/ex-patient)
+* date = "2022-06-13"
+* controller.reference = "http://example.org/organizations/ex-organization"
+* sourceReference.reference = "http://example.org/documentreferences/ex-documentreference"
+* policyBasis.uri = "http://example.org/consent-policies#specific-ai-consent"
+* decision = #deny
 * provision.purpose[+] = $purposeOfUse#TREATDS
 * provision.actor[0].reference = Reference(AIdevice)
 * provision.actor[0].role.text = "CDS"
@@ -341,7 +341,7 @@ Usage: #example
 * controller.reference = "http://example.org/organizations/ex-organization"
 * sourceReference.reference = "http://example.org/documentreferences/ex-documentreference"
 * policyBasis.uri = "http://example.org/consent-policies#ml-training-consent-policy"
-* decision = #deny
+* decision = #permit
 
 * provision[+]
   // permit ML to see Normal data that is de-identified
@@ -378,7 +378,6 @@ Title: "Consent with provisions three levels deep"
 Description: "Consent that nests provisions three levels deep to assure that the AiConsent profiling applies at the third level.
 
 Provisions
-- decision: deny by default
 - permit TPO (level 1, not an AI provision)
 - permit AI clinical decision support (level 1)
   - deny AI clinical decision support for Restricted data (level 2)
@@ -394,7 +393,7 @@ Usage: #example
 * controller.reference = "http://example.org/organizations/ex-organization"
 * sourceReference.reference = "http://example.org/documentreferences/ex-documentreference"
 * policyBasis.uri = "http://example.org/consent-policies#three-levels-deep"
-* decision = #deny
+* decision = #permit
 
 * provision[0]
   // permit TPO (level 1, not an AI provision)

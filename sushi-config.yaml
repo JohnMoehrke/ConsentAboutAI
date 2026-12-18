@@ -46,6 +46,12 @@ dependencies:
     id: extensions
     uri: http://hl7.org/fhir/extensions/ImplementationGuide/hl7.fhir.uv.extensions
 
+resources:
+  Consent/consent-provisions-example:
+    name: Consent with nested provisions for purpose, security label, and resource type
+    description: Example of a Consent resource with nested provisions for purpose, security label, and resource type
+    exampleBoolean: true
+
 pages:
   index.md:
     title: Home

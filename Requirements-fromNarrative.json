@@ -1,0 +1,135 @@
+{
+  "resourceType" : "Requirements",
+  "id" : "fromNarrative",
+  "url" : "http://johnmoehrke.github.io/ConsentAboutAI/Requirements/fromNarrative",
+  "name" : "FromNarrative",
+  "title" : "Narrative Conformance Statements",
+  "status" : "active",
+  "experimental" : false,
+  "description" : "Conformance statements found throughout the narrative of the IG consolidated into this computable resource for traceability purposes",
+  "actor" : [{
+    "reference" : "http://johnmoehrke.github.io/ConsentAboutAI/ActorDefinition/AiConsentAuthor",
+    "key" : "AiConsentAuthor"
+  },
+  {
+    "reference" : "http://johnmoehrke.github.io/ConsentAboutAI/ActorDefinition/AccessControl",
+    "key" : "AccessControl"
+  },
+  {
+    "reference" : "http://johnmoehrke.github.io/ConsentAboutAI/ActorDefinition/DataRequester",
+    "key" : "DataRequester"
+  },
+  {
+    "reference" : "http://johnmoehrke.github.io/ConsentAboutAI/ActorDefinition/AiAgent",
+    "key" : "AiAgent"
+  }],
+  "statement" : [{
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AiConsentAuthor"
+    }],
+    "key" : "AIC-1",
+    "conformance" : ["SHALL"],
+    "requirement" : "A Consent expressing a patient's decision to permit or deny use of AI **SHALL** conform to the Consent about AI profile."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AiConsentAuthor"
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AccessControl"
+    }],
+    "key" : "AIC-2",
+    "conformance" : ["MAY"],
+    "requirement" : "the `aiDevice` actor slice **MAY** identify a specific AI system or model as a Device carrying the Artificial-Intelligence device type"
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AiConsentAuthor"
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AccessControl"
+    }],
+    "key" : "AIC-3",
+    "conformance" : ["MAY"],
+    "requirement" : "the `limit` modifierExtension **MAY** carry limits, such as an obligation to de-identify, placed on a permit."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AiConsentAuthor"
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AccessControl"
+    }],
+    "key" : "AIC-4",
+    "conformance" : ["SHALL"],
+    "requirement" : "When a provision addresses AI use generically, the `provision.purpose` **SHALL** carry the applicable PurposeOfUse code from the [AI Purposes Of Use](ValueSet-ai-purposeofuse.html) ValueSet, such as `MLTRAINING` for training of AI, or `TREATDS` for clinical decision support."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "DataRequester"
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AiAgent"
+    }],
+    "key" : "AIC-5",
+    "conformance" : ["SHALL"],
+    "requirement" : "Any access by the AI, or by an agent feeding the AI, **SHALL** declare the applicable PurposeOfUse code when accessing data, such as TREATDS, MLTRAINING, or PMTDS."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AiConsentAuthor"
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AccessControl"
+    }],
+    "key" : "AIC-6",
+    "conformance" : ["SHALL"],
+    "requirement" : "When a specific AI system or model is permitted or denied, the Consent **SHALL** identify that AI in `provision.actor.reference` as a Device carrying the Artificial-Intelligence device type, with a provision as an exception to the decision."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "DataRequester"
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AiAgent"
+    }],
+    "key" : "AIC-7",
+    "conformance" : ["SHALL"],
+    "requirement" : "All data access by the AI **SHALL** be attributed to the FHIR Device describing that AI."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AiConsentAuthor"
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AccessControl"
+    }],
+    "key" : "AIC-8",
+    "conformance" : ["MAY"],
+    "requirement" : "The Consent requirements indicated here **MAY** be indicated as a standalone Consent, or the provisions **MAY** be combined with other Privacy Consent requirements."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AccessControl"
+    }],
+    "key" : "AIC-9",
+    "conformance" : ["SHALL"],
+    "requirement" : "The Access Control actor **SHALL** enforce the provisions of the Consents recorded according to this guide, including the PurposeOfUse declared by the requesting system, any specific AI Device identified, and any limits placed upon a permit."
+  }]
+}
