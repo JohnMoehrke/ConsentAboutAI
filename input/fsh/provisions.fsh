@@ -38,9 +38,9 @@ Usage: #example
 * provision[=].period.start = "2020-01-01"
 * provision[=].period.end = "2022-12-31"
 * provision[=].provision[+].purpose = http://terminology.hl7.org/CodeSystem/v3-ActReason#HMARKT
-* provision[=].provision[=].provision[+].purpose = http://terminology.hl7.org/CodeSystem/v3-ActReason#HPAYMT
-* provision[=].provision[=].provision[=].resourceType[+] = http://hl7.org/fhir/fhir-types#Claim
+* provision[=].provision[+].purpose = http://terminology.hl7.org/CodeSystem/v3-ActReason#HPAYMT
+* provision[=].provision[=].provision[+].resourceType[+] = http://hl7.org/fhir/fhir-types#Claim
 * provision[=].provision[=].provision[=].resourceType[+] = http://hl7.org/fhir/fhir-types#ClaimResponse
 * provision[=].provision[=].provision[=].resourceType[+] = http://hl7.org/fhir/fhir-types#Account
-* provision[=].provision[=].provision[+].securityLabel = http://terminology.hl7.org/CodeSystem/v3-Confidentiality#R
+* provision[=].provision[+].securityLabel = http://terminology.hl7.org/CodeSystem/v3-Confidentiality#R
 
