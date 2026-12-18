@@ -60,7 +60,7 @@ Title: "Access Control Actor CapabilityStatement"
 Description: "CapabilityStatement for the Access Control actor, which reads and evaluates Consents conforming to the Consent about AI profile in order to enforce them."
 Usage: #definition
 * url = "http://johnmoehrke.github.io/ConsentAboutAI/CapabilityStatement/AccessControlCapability"
-* actorDefinition = Canonical(AccessControl)
+//* actorDefinition = Canonical(AccessControl)
 * name = "AccessControlCapability"
 * title = "Access Control Actor CapabilityStatement"
 * status = #active
@@ -68,7 +68,7 @@ Usage: #definition
 * date = "2026-11-16"
 * description = "The Access Control actor reads and evaluates Consents conforming to the Consent about AI profile in order to enforce them. It enforces the provisions, including the PurposeOfUse declared by the Data Requester or AI Agent, any specific AI Device identified, and any limits placed upon a permit."
 * kind = #requirements
-* fhirVersion = #6.0.0-snapshot1
+* fhirVersion = #5.0.0
 * format[+] = #json
 * format[+] = #xml
 * rest[+].mode = #client
@@ -84,7 +84,7 @@ Title: "AI-Consent Author Actor CapabilityStatement"
 Description: "CapabilityStatement for the AI-Consent Author actor, which records the patient's decisions about AI as Consents conforming to the Consent about AI profile."
 Usage: #definition
 * url = "http://johnmoehrke.github.io/ConsentAboutAI/CapabilityStatement/AiConsentAuthorCapability"
-* actorDefinition = Canonical(AiConsentAuthor)
+//* actorDefinition = Canonical(AiConsentAuthor)
 * name = "AiConsentAuthorCapability"
 * title = "AI-Consent Author Actor CapabilityStatement"
 * status = #active
@@ -92,7 +92,7 @@ Usage: #definition
 * date = "2026-11-16"
 * description = "The AI-Consent Author actor records the patient's decisions about AI as Consents conforming to the Consent about AI profile."
 * kind = #requirements
-* fhirVersion = #6.0.0-snapshot1
+* fhirVersion = #5.0.0
 * format[+] = #json
 * format[+] = #xml
 * rest[+].mode = #client
@@ -109,7 +109,7 @@ Title: "Data Requester Actor CapabilityStatement"
 Description: "CapabilityStatement for the Data Requester actor, the AI system that directly requests and accesses data."
 Usage: #definition
 * url = "http://johnmoehrke.github.io/ConsentAboutAI/CapabilityStatement/DataRequesterCapability"
-* actorDefinition = Canonical(DataRequester)
+//* actorDefinition = Canonical(DataRequester)
 * name = "DataRequesterCapability"
 * title = "Data Requester Actor CapabilityStatement"
 * status = #active
@@ -117,7 +117,7 @@ Usage: #definition
 * date = "2026-11-16"
 * description = "The Data Requester actor is the AI system that directly requests and accesses data. The kinds of data accessed are not constrained by this guide. When accessing data, it declares the applicable PurposeOfUse code, and its accesses are attributed to the AI-Device describing the AI."
 * kind = #requirements
-* fhirVersion = #6.0.0-snapshot1
+* fhirVersion = #5.0.0
 * format[+] = #json
 * format[+] = #xml
 * rest[+].mode = #client
@@ -129,7 +129,7 @@ Title: "AI Agent Actor CapabilityStatement"
 Description: "CapabilityStatement for the AI Agent actor, the agent (gateway) that accesses data on behalf of an AI, feeding that data to the AI."
 Usage: #definition
 * url = "http://johnmoehrke.github.io/ConsentAboutAI/CapabilityStatement/AiAgentCapability"
-* actorDefinition = Canonical(AiAgent)
+//* actorDefinition = Canonical(AiAgent)
 * name = "AiAgentCapability"
 * title = "AI Agent Actor CapabilityStatement"
 * status = #active
@@ -137,7 +137,7 @@ Usage: #definition
 * date = "2026-11-16"
 * description = "The AI Agent actor is the agent (gateway) that accesses data on behalf of an AI, feeding that data to the AI. The kinds of data accessed are not constrained by this guide. When accessing data, it declares the applicable PurposeOfUse code of the AI it is feeding, and attributes those accesses to the AI-Device describing the AI."
 * kind = #requirements
-* fhirVersion = #6.0.0-snapshot1
+* fhirVersion = #5.0.0
 * format[+] = #json
 * format[+] = #xml
 * rest[+].mode = #client

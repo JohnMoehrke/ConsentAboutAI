@@ -119,7 +119,7 @@ Usage: #example
 * date = "2022-06-13"
 * controller.reference = "http://example.org/organizations/ex-organization"
 * sourceReference.reference = "http://example.org/documentreferences/ex-documentreference"
-* policyBasis.uri = "http://example.org/consent-policies#ml-training-consent-policy"
+* policyBasis.url = "http://example.org/consent-policies#ml-training-consent-policy"
 * decision = #deny
 * provision.purpose[+] = $purposeOfUse#MLTRAINING
 
@@ -138,7 +138,7 @@ Usage: #example
 * date = "2022-06-13"
 * controller.reference = "http://example.org/organizations/ex-organization"
 * sourceReference.reference = "http://example.org/documentreferences/ex-documentreference"
-* policyBasis.uri = "http://example.org/consent-policies#ml-training-consent-policy"
+* policyBasis.url = "http://example.org/consent-policies#ml-training-consent-policy"
 * decision = #permit
 * provision.purpose[+] = $purposeOfUse#MLTRAINING
 
@@ -156,7 +156,7 @@ Usage: #example
 * date = "2022-06-13"
 * controller.reference = "http://example.org/organizations/ex-organization"
 * sourceReference.reference = "http://example.org/documentreferences/ex-documentreference"
-* policyBasis.uri = "http://example.org/consent-policies#ml-training-consent-policy"
+* policyBasis.url = "http://example.org/consent-policies#ml-training-consent-policy"
 * decision = #permit
 * provision.purpose[+] = $purposeOfUse#MLTRAINING
 * provision.modifierExtension[limit].extension[control].valueCodeableConcept = $obligation#DEID 
@@ -175,7 +175,7 @@ Usage: #example
 * date = "2022-06-13"
 * controller.reference = "http://example.org/organizations/ex-organization"
 * sourceReference.reference = "http://example.org/documentreferences/ex-documentreference"
-* policyBasis.uri = "http://example.org/consent-policies#ml-training-consent-policy"
+* policyBasis.url = "http://example.org/consent-policies#ml-training-consent-policy"
 * decision = #permit
 * provision.purpose[+] = $purposeOfUse#MLTRAINING
 * provision.modifierExtension[limit].extension[control].valueCodeableConcept = $obligation#DEID 
@@ -197,7 +197,7 @@ Usage: #example
 * date = "2022-06-13"
 * controller.reference = "http://example.org/organizations/ex-organization"
 * sourceReference.reference = "http://example.org/documentreferences/ex-documentreference"
-* policyBasis.uri = "http://example.org/consent-policies#cds-consent-policy"
+* policyBasis.url = "http://example.org/consent-policies#cds-consent-policy"
 * decision = #permit
 * provision.purpose[+] = $purposeOfUse#TREATDS
 
@@ -214,7 +214,7 @@ Usage: #example
 * date = "2022-06-13"
 * controller.reference = "http://example.org/organizations/ex-organization"
 * sourceReference.reference = "http://example.org/documentreferences/ex-documentreference"
-* policyBasis.uri = "http://example.org/consent-policies#cds-consent-policy"
+* policyBasis.url = "http://example.org/consent-policies#cds-consent-policy"
 * decision = #deny
 * provision.purpose[+] = $purposeOfUse#TREATDS
 
@@ -232,7 +232,7 @@ Usage: #example
 * date = "2022-06-13"
 * controller.reference = "http://example.org/organizations/ex-organization"
 * sourceReference.reference = "http://example.org/documentreferences/ex-documentreference"
-* policyBasis.uri = "http://example.org/consent-policies#payment-ds-consent-policy"
+* policyBasis.url = "http://example.org/consent-policies#payment-ds-consent-policy"
 * decision = #permit
 * provision.purpose[+] = $purposeOfUse#PMTDS
 
@@ -250,7 +250,7 @@ Usage: #example
 * date = "2022-06-13"
 * controller.reference = "http://example.org/organizations/ex-organization"
 * sourceReference.reference = "http://example.org/documentreferences/ex-documentreference"
-* policyBasis.uri = "http://example.org/consent-policies#payment-ds-consent-policy"
+* policyBasis.url = "http://example.org/consent-policies#payment-ds-consent-policy"
 * decision = #deny
 * provision.purpose[+] = $purposeOfUse#PMTDS
 
@@ -268,7 +268,7 @@ Usage: #example
 * type[0].coding[0] = $aiDeviceType#Artificial-Intelligence
 * type[0].coding[1] = http://snomed.info/sct#736253002 
 * type[0].text = "Artificial intelligence device"
-* deviceVersion.value = "10.23-23423"
+//* deviceVersion.value = "10.23-23423"
 * contact.system = #url
 * contact.value = "http://example.org"
 
@@ -286,7 +286,7 @@ Usage: #example
 * date = "2022-06-13"
 * controller.reference = "http://example.org/organizations/ex-organization"
 * sourceReference.reference = "http://example.org/documentreferences/ex-documentreference"
-* policyBasis.uri = "http://example.org/consent-policies#specific-ai-consent"
+* policyBasis.url = "http://example.org/consent-policies#specific-ai-consent"
 * decision = #permit
 * provision.purpose[+] = $purposeOfUse#TREATDS
 * provision.actor[0].reference = Reference(AIdevice)
@@ -306,7 +306,7 @@ Usage: #example
 * date = "2022-06-13"
 * controller.reference = "http://example.org/organizations/ex-organization"
 * sourceReference.reference = "http://example.org/documentreferences/ex-documentreference"
-* policyBasis.uri = "http://example.org/consent-policies#specific-ai-consent"
+* policyBasis.url = "http://example.org/consent-policies#specific-ai-consent"
 * decision = #deny
 * provision.purpose[+] = $purposeOfUse#TREATDS
 * provision.actor[0].reference = Reference(AIdevice)
@@ -340,7 +340,7 @@ Usage: #example
 * date = "2022-06-13"
 * controller.reference = "http://example.org/organizations/ex-organization"
 * sourceReference.reference = "http://example.org/documentreferences/ex-documentreference"
-* policyBasis.uri = "http://example.org/consent-policies#ml-training-consent-policy"
+* policyBasis.url = "http://example.org/consent-policies#ml-training-consent-policy"
 * decision = #permit
 
 * provision[+]
@@ -392,7 +392,7 @@ Usage: #example
 * date = "2022-06-13"
 * controller.reference = "http://example.org/organizations/ex-organization"
 * sourceReference.reference = "http://example.org/documentreferences/ex-documentreference"
-* policyBasis.uri = "http://example.org/consent-policies#three-levels-deep"
+* policyBasis.url = "http://example.org/consent-policies#three-levels-deep"
 * decision = #permit
 
 * provision[0]

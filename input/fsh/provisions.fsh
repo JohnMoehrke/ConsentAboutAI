@@ -29,7 +29,7 @@ Usage: #example
 * sourceAttachment[+].contentType = #image/svg+xml
 * sourceAttachment[=].url = "https://build.fhir.org/consent-provisions-example.svg"
 * regulatoryBasis[+].coding = http://terminology.hl7.org/CodeSystem/consentpolicycodes#hipaa-auth
-* policyBasis[+].uri = "http://example.org/consents/org-basis-policy.xacml"
+* policyBasis[+].url = "http://example.org/consents/org-basis-policy.xacml"
 * decision = #permit
 * provision[+].actor[+].role.coding = http://terminology.hl7.org/CodeSystem/v3-ParticipationType#IRCP
 * provision[=].actor[=].reference.identifier.system = "http://example.org/organizations"

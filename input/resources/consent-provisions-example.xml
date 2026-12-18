@@ -44,7 +44,7 @@
     </coding>
   </regulatoryBasis>
   <policyBasis>
-    <uri value="http://example.org/consents/org-basis-policy.xacml"/>
+    <url value="http://example.org/consents/org-basis-policy.xacml"/>
   </policyBasis>
   <decision value="permit"/>
   <provision>
